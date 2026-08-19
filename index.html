@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>杨子博 · 个人简历</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C8CFF;
+            --primary-glow: rgba(108, 140, 255, 0.3);
+            --secondary: #B388FF;
+            --accent: #FFD54F;
+            --bg-start: rgba(8, 11, 22, 0.78);
+            --bg-end: rgba(4, 6, 12, 0.9);
+            --card-bg: rgba(20, 30, 50, 0.65);
+            --card-border: rgba(108, 140, 255, 0.2);
+            --text: #E8EDF5;
+            --text-secondary: #A0B4D0;
+            --text-muted: #6A7F9F;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --shadow-hover: 0 16px 48px rgba(108, 140, 255, 0.15);
+            --radius: 16px;
+            --transition: 0.25s cubic-bezier(0.2, 0, 0, 1);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            --nav-height: 60px;
+            --max-width: 1140px;
+            --bg-offset-x: 30%;
+            --bg-offset-y: 20%;
+            --touch-min: 44px;
+        }
+
+        body {
+            font-family: var(--font);
+            background:
+                radial-gradient(ellipse at var(--bg-offset-x) var(--bg-offset-y),
+                    var(--bg-start) 0%,
+                    var(--bg-end) 100%),
+                url('https://images.unsplash.com/photo-1505506874110-6a7a69069a08?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&dl=ivana-cajina-asuyh-_ZX54-unsplash.jpg');
+            background-size: cover, cover;
+            background-attachment: fixed, fixed;
+            background-blend-mode: normal, normal;
+            background-position: center, center;
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.1s ease, color 0.3s;
+            min-height: 100vh;
+            padding-top: var(--nav-height);
+            padding-bottom: 60px;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ===== 3D 宇宙画布 ===== */
+        #universe-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* 流星光标拖尾画布 */
+        #cursor-trail-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* ===== 鼠标光圈 ===== */
+        .cursor-ring {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            border-style: solid;
+            background: transparent;
+            transform: translate(-50%, -50%);
+            transition: none;
+            will-change: left, top;
+        }
+        .cursor-ring-inner {
+            width: 16px;
+            height: 16px;
+            border-width: 0;
+            background: radial-gradient(circle, #ffffff 0%, rgba(200, 222, 255, 0.9) 40%, rgba(108, 140, 255, 0) 72%);
+            box-shadow: 0 0 14px rgba(180, 210, 255, 0.9), 0 0 34px rgba(108, 140, 255, 0.55);
+        }
+        .cursor-ring-outer {
+            width: 44px;
+            height: 44px;
+            border-width: 0;
+            background: radial-gradient(circle, rgba(160, 200, 255, 0.4) 0%, rgba(108, 140, 255, 0.16) 48%, rgba(108, 140, 255, 0) 72%);
+            box-shadow: 0 0 26px rgba(108, 140, 255, 0.4);
+            transition: left 0.18s ease-out, top 0.18s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border-bottom: 1px solid rgba(108, 140, 255, 0.15);
+            transition: background 0.3s, border-color 0.3s;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: var(--touch-min);
+        }
+        .navbar-brand .brand-icon {
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle at 30% 30%, var(--primary), var(--secondary));
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--primary-glow);
+            flex-shrink: 0;
+        }
+        .navbar-links {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(16px);
+            padding: 12px 16px;
+            gap: 4px;
+            border-bottom: 1px solid var(--card-border);
+            list-style: none;
+        }
+        .navbar-links.open {
+            display: flex;
+        }
+        .navbar-links a {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            min-height: var(--touch-min);
+            display: flex;
+            align-items: center;
+        }
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            background: rgba(108, 140, 255, 0.15);
+            color: var(--primary);
+        }
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .navbar-actions button {
+            background: transparent;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: var(--touch-min);
+            min-width: var(--touch-min);
+            line-height: 1;
+        }
+        .navbar-actions button:hover {
+            background: rgba(108, 140, 255, 0.15);
+            color: var(--text);
+        }
+        .nav-toggle {
+            display: inline-flex;
+            font-size: 1.4rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            min-height: var(--touch-min);
+            min-width: var(--touch-min);
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-toggle:hover {
+            background: rgba(108, 140, 255, 0.1);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== 卡片 ===== */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            border-color: rgba(108, 140, 255, 0.4);
+        }
+
+        /* ===== 滚动浮现 ===== */
+        .section {
+            padding: 40px 0 28px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .section {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+        .section-title .title-icon {
+            font-size: 1.4rem;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 4px;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 20px 0 16px;
+            position: relative;
+        }
+        .hero .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            text-align: center;
+        }
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero-name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex-shrink: 0;
+        }
+
+        #dynamic-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            min-width: 2em;
+            text-align: left;
+            font-family: var(--font);
+            display: inline-block;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            max-width: 100%;
+            margin-bottom: 16px;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .hero-tags .tag {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: rgba(108, 140, 255, 0.12);
+            border: 1px solid rgba(108, 140, 255, 0.2);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            cursor: default;
+            backdrop-filter: blur(4px);
+            min-height: 30px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .hero-tags .tag:hover {
+            background: rgba(108, 140, 255, 0.25);
+            transform: scale(1.04);
+            color: var(--text);
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(4px);
+            min-height: var(--touch-min);
+            justify-content: center;
+            min-width: 120px;
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(108, 140, 255, 0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-color: transparent;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 40px rgba(108, 140, 255, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(108, 140, 255, 0.08);
+        }
+
+        /* ===== 亮点成果 ===== */
+        .highlights .highlights-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+        .highlights .highlights-grid .card {
+            flex: 0 1 calc(33.333% - 16px);
+            min-width: 120px;
+            text-align: center;
+            padding: 16px 8px;
+        }
+        @media (max-width: 599px) {
+            .highlights .highlights-grid .card {
+                flex: 0 1 calc(50% - 12px);
+            }
+        }
+        @media (min-width: 600px) {
+            .highlights .highlights-grid .card {
+                flex: 0 1 calc(33.333% - 16px);
+                max-width: 200px;
+            }
+        }
+        .highlights .card .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(108, 140, 255, 0.2);
+        }
+        .highlights .card .label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ===== Tabs ===== */
+        .tabs-wrapper {
+            margin-top: 4px;
+        }
+        .tabs-nav {
+            display: flex;
+            gap: 2px;
+            border-bottom: 2px solid var(--card-border);
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .tabs-nav button {
+            background: transparent;
+            border: none;
+            padding: 10px 14px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            border-radius: 8px 8px 0 0;
+            font-family: inherit;
+            min-height: var(--touch-min);
+            flex: 1 1 auto;
+        }
+        .tabs-nav button:hover {
+            color: var(--text);
+            background: rgba(108, 140, 255, 0.05);
+        }
+        .tabs-nav button[aria-selected="true"] {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: transparent;
+            text-shadow: 0 0 20px rgba(108, 140, 255, 0.2);
+        }
+        .tabs-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tabs-panel.is-active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .project-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            border-color: rgba(108, 140, 255, 0.4);
+        }
+        .project-card .project-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .project-card .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 6px 0 10px;
+        }
+        .project-card .project-stack span {
+            background: rgba(108, 140, 255, 0.12);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid rgba(108, 140, 255, 0.1);
+        }
+        .project-card .project-result ul {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+        }
+        .project-card .project-result li {
+            padding: 4px 0 4px 20px;
+            position: relative;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .project-card .project-result li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 0.5rem;
+            top: 6px;
+        }
+
+        /* ===== 作品图片画廊 / 视频 ===== */
+        .project-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--card-border);
+        }
+        .project-link {
+            margin-top: 14px;
+            display: flex;
+        }
+        .project-gallery img {
+            width: calc(50% - 4px);
+            flex: 1 1 auto;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            background: var(--card-bg);
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            min-height: 80px;
+        }
+        .project-gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(108, 140, 255, 0.3);
+            border-color: var(--primary);
+        }
+        .project-video {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--card-border);
+        }
+        .project-video video {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            background: #000;
+            display: block;
+        }
+
+        /* ===== 技能矩阵 ===== */
+        .skill-matrix {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .skill-category {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .skill-category:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            border-color: rgba(108, 140, 255, 0.4);
+        }
+        .skill-category .cat-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-category .cat-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+        .skill-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .skill-item .skill-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            min-width: 80px;
+            flex: 0 0 auto;
+        }
+        .skill-item .skill-bar {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 60px;
+        }
+        .skill-item .skill-bar .fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+        .skill-item .skill-bar .fill.high {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 90%;
+        }
+        .skill-item .skill-bar .fill.mid {
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 65%;
+        }
+        .skill-item .skill-bar .fill.low {
+            background: linear-gradient(90deg, var(--text-muted), var(--secondary));
+            width: 35%;
+        }
+        .skill-item .skill-level {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 32px;
+            text-align: right;
+        }
+
+        /* ===== 教育 & 证书 ===== */
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            align-items: baseline;
+        }
+        .edu-item .school {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .edu-item .school .badge-211 {
+            font-size: 0.6rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 0 8px;
+            border-radius: 40px;
+            margin-left: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .edu-item .major {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .edu-item .degree {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .edu-item .time {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 16px;
+            margin-top: 6px;
+        }
+        .cert-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 10px;
+            font-size: 0.9rem;
+        }
+        .cert-item .cert-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .cert-item .cert-date {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+        .cert-item .cert-desc {
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            width: 100%;
+        }
+        .cert-img-wrapper {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--card-border);
+        }
+        .cert-img-wrapper img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            background: var(--card-bg);
+            display: block;
+            margin: 0 auto;
+            height: auto;
+        }
+        .cert-img-wrapper img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 28px rgba(108, 140, 255, 0.25);
+        }
+
+        /* ===== 联系方式 ===== */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px 40px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        .contact-item .icon {
+            font-size: 1.4rem;
+        }
+        .contact-item .value {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            padding: 24px 0 16px;
+            border-top: 1px solid var(--card-border);
+            margin-top: 16px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== 返回顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(108, 140, 255, 0.3);
+            transition: all var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: var(--touch-min);
+            min-width: var(--touch-min);
+        }
+        .back-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-top:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 40px rgba(108, 140, 255, 0.5);
+        }
+
+        /* ===== 背景音乐按钮 ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            z-index: 998;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: rgba(20, 30, 50, 0.65);
+            backdrop-filter: blur(6px);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s ease, background 0.2s, color 0.2s, border-color 0.2s;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+        }
+        .music-btn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .music-btn:hover {
+            background: rgba(108, 140, 255, 0.22);
+            color: var(--text);
+            border-color: var(--primary);
+        }
+        .music-btn.playing {
+            color: var(--primary);
+            animation: musicPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(108, 140, 255, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(108, 140, 255, 0.55);
+            }
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 9999;
+            white-space: nowrap;
+            max-width: 90%;
+        }
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================
+                   响应式断点
+                   ========================================================== */
+        @media (min-width: 600px) {
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .skill-matrix {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .hero-content {
+                width: 100%;
+            }
+            .hero-name-wrapper {
+                justify-content: center;
+            }
+            .hero-tags {
+                justify-content: center;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-desc {
+                max-width: 100%;
+            }
+            .project-gallery img {
+                width: calc(33.333% - 6px);
+            }
+            .cert-img-wrapper img {
+                max-width: 400px;
+            }
+            .navbar-links {
+                display: flex !important;
+                flex-direction: row;
+                position: static;
+                background: transparent;
+                backdrop-filter: none;
+                padding: 0;
+                border: none;
+                gap: 4px;
+            }
+            .navbar-links a {
+                padding: 6px 14px;
+                border-radius: 40px;
+                font-size: 0.85rem;
+                min-height: 40px;
+            }
+            .nav-toggle {
+                display: none !important;
+            }
+            .section {
+                padding: 50px 0 32px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 22px 24px;
+            }
+            .highlights .highlights-grid .card {
+                flex: 0 1 calc(33.333% - 16px);
+                max-width: 200px;
+            }
+            .contact-grid {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-name {
+                font-size: 3rem;
+            }
+            #dynamic-title {
+                font-size: 2.4rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .skill-matrix {
+                gap: 24px;
+            }
+            .project-grid {
+                gap: 28px;
+            }
+            .project-gallery img {
+                width: calc(33.333% - 8px);
+            }
+            .section {
+                padding: 70px 0 48px;
+            }
+            .card {
+                padding: 28px 32px;
+            }
+            .project-card {
+                padding: 24px 28px;
+            }
+            .skill-category {
+                padding: 22px 24px;
+            }
+            .hero-desc {
+                font-size: 1.05rem;
+            }
+            .hero-tags .tag {
+                font-size: 0.85rem;
+                padding: 6px 20px;
+            }
+            .btn {
+                padding: 12px 32px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== 移动端图片优化 ===== */
+        @media (max-width: 599px) {
+            .project-gallery img {
+                width: 100% !important;
+                max-width: 100%;
+            }
+        }
+
+        /* ===== 打印样式 ===== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #0F1A2F !important;
+                padding-top: 0;
+                cursor: default;
+            }
+            .navbar,
+            .back-top,
+            .music-btn,
+            .toast,
+            #universe-canvas,
+            #cursor-trail-canvas,
+            .cursor-ring {
+                display: none !important;
+            }
+            .section {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+                padding: 16px 0 8px !important;
+                page-break-inside: avoid;
+            }
+            .card,
+            .project-card,
+            .skill-category {
+                background: #fff !important;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                transform: none !important;
+                backdrop-filter: none !important;
+            }
+            .card:hover,
+            .project-card:hover,
+            .skill-category:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+            .hero-name {
+                background: none !important;
+                -webkit-text-fill-color: #1A2A4A !important;
+                color: #1A2A4A !important;
+            }
+            #dynamic-title {
+                color: #1A2A4A !important;
+            }
+            .hero-tags .tag {
+                background: #eee !important;
+                border-color: #ccc !important;
+                color: #333 !important;
+            }
+            .skill-item .skill-bar {
+                background: #ddd !important;
+            }
+            .skill-item .skill-bar .fill.high {
+                background: #6C8CFF !important;
+                width: 90% !important;
+            }
+            .skill-item .skill-bar .fill.mid {
+                background: #B388FF !important;
+                width: 65% !important;
+            }
+            .skill-item .skill-bar .fill.low {
+                background: #aaa !important;
+                width: 35% !important;
+            }
+            .btn {
+                display: none !important;
+            }
+            .tabs-nav button {
+                color: #333 !important;
+                border-bottom-color: transparent !important;
+            }
+            .tabs-nav button[aria-selected="true"] {
+                border-bottom-color: #6C8CFF !important;
+                color: #6C8CFF !important;
+            }
+            .tabs-panel {
+                display: block !important;
+            }
+            .tabs-panel:not(.is-active) {
+                display: none !important;
+            }
+            .tabs-panel.is-active {
+                display: block !important;
+            }
+            .footer {
+                border-top-color: #ccc !important;
+                color: #666 !important;
+            }
+            .section-title::after {
+                background: linear-gradient(90deg, #6C8CFF, transparent) !important;
+            }
+            .highlights .card .number {
+                background: none !important;
+                -webkit-text-fill-color: #6C8CFF !important;
+                color: #6C8CFF !important;
+            }
+            .project-card .project-result li::before {
+                color: #6C8CFF !important;
+            }
+            .card-body li::before {
+                color: #6C8CFF !important;
+            }
+            .edu-item .school .badge-211 {
+                background: #6C8CFF !important;
+                color: #fff !important;
+            }
+            .project-gallery img,
+            .cert-img-wrapper img,
+            .project-video video {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+            .contact-item .value {
+                color: #0F1A2F !important;
+            }
+        }
+
+        /* ===== 图片灯箱 ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(5, 7, 14, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 86vh;
+            border-radius: 12px;
+            border: 1px solid rgba(108, 140, 255, 0.25);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+            background: #0a0e1a;
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+            object-fit: contain;
+        }
+        .lightbox.open img {
+            transform: scale(1);
+        }
+        .lightbox .lightbox-btn {
+            position: absolute;
+            z-index: 2;
+            border: 1px solid var(--card-border);
+            background: rgba(20, 30, 50, 0.6);
+            backdrop-filter: blur(6px);
+            color: var(--text);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            user-select: none;
+            line-height: 1;
+        }
+        .lightbox .lightbox-btn:hover {
+            background: rgba(108, 140, 255, 0.25);
+            border-color: var(--primary);
+            transform: scale(1.08);
+        }
+        .lightbox .lightbox-close {
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+        }
+        .lightbox .lightbox-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            font-size: 1.8rem;
+        }
+        .lightbox .lightbox-nav:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+        .lightbox .lightbox-prev {
+            left: 16px;
+        }
+        .lightbox .lightbox-next {
+            right: 16px;
+        }
+        .lightbox-nav[hidden] {
+            display: none;
+        }
+        .lightbox .lightbox-count {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(20, 30, 50, 0.6);
+            backdrop-filter: blur(6px);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid var(--card-border);
+        }
+        @media (max-width: 599px) {
+            .lightbox .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+            .lightbox .lightbox-prev {
+                left: 8px;
+            }
+            .lightbox .lightbox-next {
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 3D 宇宙画布 ===== -->
+    <canvas id="universe-canvas"></canvas>
+    <!-- ===== 流星光标拖尾 ===== -->
+    <canvas id="cursor-trail-canvas"></canvas>
+
+    <!-- ===== 鼠标光圈 ===== -->
+    <div class="cursor-ring cursor-ring-inner" id="cursorInner"></div>
+    <div class="cursor-ring cursor-ring-outer" id="cursorOuter"></div>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="主导航">
+        <div class="container">
+            <div class="navbar-brand">
+                <span class="brand-icon"></span>
+                杨子博
+            </div>
+            <ul class="navbar-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#hero" role="menuitem">首页</a></li>
+                <li role="none"><a href="#highlights" role="menuitem">亮点</a></li>
+                <li role="none"><a href="#projects" role="menuitem">项目</a></li>
+                <li role="none"><a href="#skills" role="menuitem">技能</a></li>
+                <li role="none"><a href="#education" role="menuitem">教育</a></li>
+                <li role="none"><a href="#contact-section" role="menuitem">联系</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="nav-toggle" id="navToggle" aria-label="切换菜单" aria-expanded="false">☰</button>
+                <button class="print-btn" id="printBtn" aria-label="打印简历" title="打印 / PDF">🖨️</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Toast ===== -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ===== 返回顶部 ===== -->
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+    <!-- ===== 主内容 ===== -->
+    <main id="main">
+
+        <!-- ===== HERO ===== -->
+        <section class="section hero visible" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-name-wrapper">
+                        <span class="hero-name">杨子博</span>
+                        <span id="dynamic-title"></span>
+                    </div>
+
+                    <p class="hero-desc">
+                        华北电力大学通信工程本科在读，精通 C 语言与 51 单片机底层开发，
+                        擅长模块化架构与硬件调试。持有 AI 训练师证书，致力于「AI + 硬件」融合创新。
+                        在星辰与代码之间，构建稳定而优雅的嵌入式系统。
+                    </p>
+                    <div class="hero-tags" id="heroTags"></div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="https://studious-schoolar.github.io/war-of-tank-max/" target="_blank" rel="noopener noreferrer">🎮 坦克大战</a>
+                        <button class="btn btn-outline" id="copyEmailBtn">📧 复制QQ邮箱</button>
+                        <button class="btn btn-outline" id="copyWechatBtn">💬 复制微信号</button>
+                        <button class="btn btn-outline" id="copyPhoneBtn">📞 复制电话</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 亮点成果 ===== -->
+        <section class="section" id="highlights">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">⚡</span> 亮点成果
+                </div>
+                <div class="highlights-grid" id="highlightsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== 项目经历 ===== -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">🚀</span> 项目经历
+                </div>
+                <div class="tabs-wrapper" id="projectTabsWrapper">
+                    <div class="tabs-nav" role="tablist" id="projectTabNav"></div>
+                    <div id="projectTabPanels"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 技能矩阵 ===== -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">🛠</span> 专业技能
+                </div>
+                <div class="skill-matrix" id="skillsContainer"></div>
+            </div>
+        </section>
+
+        <!-- ===== 教育 & 获奖证书 ===== -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">🎓</span> 教育背景
+                </div>
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="edu-item">
+                        <span class="school">
+                            华北电力大学
+                            <span class="badge-211">电力强校 · 211院校</span>
+                        </span>
+                        <span class="major">通信工程</span>
+                        <span class="major">学科评级A</span>
+                        <span class="degree">本科</span>
+                        <span class="time">2026.09 – 至今</span>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top:28px;font-size:1.2rem;">
+                    <span class="title-icon">🏆</span> 获奖与证书
+                </div>
+                <div class="card">
+                    <div id="certContainer"></div>
+                    <div class="cert-img-wrapper">
+                        <img src="1.jpg" alt="获奖与证书" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 联系方式 ===== -->
+        <section class="section" id="contact-section">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">📞</span> 联系方式
+                </div>
+                <div class="card">
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span class="icon">📞</span>
+                            <span class="value">15889933425</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">✉️</span>
+                            <span class="value">367389@qq.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">💬</span>
+                            <span class="value">HJYang56</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 页脚 ===== -->
+        <footer class="footer">
+            <div class="container">
+                <p>© 2026 杨子博 · 在代码与宇宙之间 · 最后更新 2026.08.15</p>
+                <p style="margin-top:4px;font-size:0.7rem;letter-spacing:1px;">
+                    ✦ 深空 · 思维 · 硬核 ✦
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ===== 图片灯箱 ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+        <span class="lightbox-count" id="lightboxCount"></span>
+        <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="关闭预览">✕</button>
+        <button class="lightbox-btn lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张">‹</button>
+        <img id="lightboxImg" src="" alt="图片预览" />
+        <button class="lightbox-btn lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张">›</button>
+    </div>
+
+    <!-- ===== 背景音乐 ===== -->
+    <button class="music-btn" id="musicBtn" aria-label="播放或暂停背景音乐" aria-pressed="false" title="背景音乐">▶</button>
+    <audio id="bgMusic" src="6.mp3" loop preload="auto"></audio>
+
+    <script>
+        // ============================================================
+        // 数据
+        // ============================================================
+        const resume = {
+            name: '杨子博',
+            phone: '158-8993-3425',
+            phoneRaw: '15889933425',
+            email: 'yangzibo@outlook.com',
+            emailParts: ['yangzibo', 'outlook.com'],
+            qqEmail: '367389@qq.com',
+            wechat: 'HJYang56',
+            heroTags: ['C 语言', '51 单片机', 'AutoCAD', 'AI 训练师', '嵌入式'],
+            highlights: [
+                { number: '100%', label: '按键响应准确率' },
+                { number: '↑ 30%', label: '随机数均匀度' },
+                { number: '↑ 50%', label: '代码复用率提升' },
+                { number: '72h+', label: '无故障运行' },
+                { number: '5+ 套', label: '独立完成较复杂户型图' },
+                { number: '1 款', label: '独立用AI做出一款可稳定运行的小游戏' }
+            ],
+            projects: [{
+                id: 'proj1',
+                title: '基于 51 单片机的多功能交互控制系统',
+                stack: ['STC89C52', 'Keil C51', '数码管', 'GPIO', '定时器'],
+                results: [
+                    '设计软件延时消抖 + 状态机，实现 100% 准确按键响应，支持短按切换、长按复位。',
+                    '利用定时器中断产生时间种子，结合线性同余算法，随机数分布均匀度提升 30%。',
+                    '分层模块化架构分离驱动与业务，代码复用率提高 50%，总行数 < 500 行。',
+                    '独立绘制原理图并搭建实物，示波器调试晶振，连续无故障运行超 72 小时。'
+                ],
+                images: ['2.jpg', '3.jpg', '4.jpg'],
+                video: '5.mp4'
+            }, {
+                id: 'proj2',
+                title: 'AutoCAD 复杂户型精细化制图',
+                stack: ['AutoCAD', '激光测距', '平面布局', '水电定位'],
+                results: [
+                    '独立完成 5+ 套复杂户型平面图（跃层、复式、异形），总面积 80–200㎡，出图精度 ±5mm。'
+                ],
+                images: [],
+                video: null
+            }, {
+                id: 'proj3',
+                title: '坦克大战 —— AI 独立开发的 Web 小游戏',
+                stack: ['JavaScript', 'HTML5 Canvas', 'AI 辅助开发', '游戏逻辑设计'],
+                results: [
+                    '完全借助 AI 工具独立开发完成，覆盖游戏循环、地图渲染、敌人 AI、碰撞检测与音效系统。',
+                    '还原经典坦克大战玩法，支持 WASD / 方向键移动、空格开火与实时计分，可长时间稳定运行。',
+                    '代码分层清晰、逻辑模块化，无任何外部依赖，浏览器本地即可运行。',
+                    '已部署至 GitHub Pages，在线即点即玩，桌面端与移动端均可流畅体验。'
+                ],
+                images: [],
+                video: null,
+                link: 'https://studious-schoolar.github.io/war-of-tank-max/'
+            }],
+            skills: [{
+                category: '编程语言',
+                items: [
+                    { name: 'C 语言', level: 'high' },
+                    { name: 'Python', level: 'low' }
+                ]
+            }, {
+                category: '硬件开发',
+                items: [
+                    { name: '51 单片机 (STC)', level: 'high' },
+                    { name: 'Keil C51 / STC-ISP', level: 'high' },
+                    { name: 'GPIO / 定时器 / 中断', level: 'high' },
+                    { name: 'UART 串口通信', level: 'mid' }
+                ]
+            }, {
+                category: '电子工具',
+                items: [
+                    { name: 'AutoCAD', level: 'high' },
+                    { name: '万用表 / 示波器', level: 'mid' },
+                    { name: '信号发生器', level: 'mid' },
+                    { name: 'PCB 简单布局', level: 'low' }
+                ]
+            }, {
+                category: 'AI 与数据素养',
+                items: [
+                    { name: '人工智能训练师 (初级)', level: 'mid' },
+                    { name: '数据标注 / 清洗', level: 'mid' },
+                    { name: '模型训练基础流程', level: 'low' }
+                ]
+            }, {
+                category: '通用技能',
+                items: [
+                    { name: 'Office 办公套件', level: 'mid' },
+                    { name: 'WPS 办公软件', level: 'low' },
+                    { name: '英文 Datasheet 阅读', level: 'mid' }
+                ]
+            }],
+            certificates: [{
+                name: '人工智能训练师（初级）',
+                date: '2026.08.10',
+                desc: '掌握人工智能数据处理规范与工具，具备初级模型训练辅助能力，体现 AI 新兴领域敏锐度。'
+            }]
+        };
+
+        // ============================================================
+        // 工具函数
+        // ============================================================
+        function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+
+        function $$(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
+
+        function showToast(msg) {
+            const t = $('#toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._hide);
+            t._hide = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg || '已复制');
+                }).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || '已复制');
+            } catch (_) {
+                showToast('复制失败，请手动复制');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function getEmail() { return resume.emailParts[0] + '@' + resume.emailParts[1]; }
+
+        // ============================================================
+        // 渲染函数
+        // ============================================================
+
+        function renderHeroTags() {
+            const container = $('#heroTags');
+            container.innerHTML = resume.heroTags.map(t => `<span class="tag">${t}</span>`).join('');
+        }
+
+        function renderHighlights() {
+            const container = $('#highlightsGrid');
+            container.innerHTML = resume.highlights.map(h =>
+                `<div class="card"><div class="number">${h.number}</div><div class="label">${h.label}</div></div>`
+            ).join('');
+        }
+
+        function renderProjects() {
+            const nav = $('#projectTabNav');
+            const panels = $('#projectTabPanels');
+            const projs = resume.projects;
+            if (!projs || projs.length === 0) {
+                nav.parentElement.style.display = 'none';
+                return;
+            }
+            nav.innerHTML = projs.map((p, i) =>
+                `<button role="tab" id="tab-${p.id}" aria-controls="panel-${p.id}" 
+                          aria-selected="${i === 0 ? 'true' : 'false'}" 
+                          tabindex="${i === 0 ? '0' : '-1'}">
+                    ${p.title.length > 16 ? p.title.slice(0, 14) + '…' : p.title}
+                </button>`
+            ).join('');
+
+            panels.innerHTML = projs.map((p, i) => {
+                const resultsHtml = p.results.map(r => `<li>${r}</li>`).join('');
+                const stackHtml = p.stack.map(s => `<span>${s}</span>`).join('');
+                let galleryHtml = '';
+                if (p.images && p.images.length > 0) {
+                    galleryHtml = `<div class="project-gallery">
+                        ${p.images.map(src => `<img src="${src}" alt="${p.title} 作品图片" loading="lazy" />`).join('')}
+                    </div>`;
+                }
+                let videoHtml = '';
+                if (p.video) {
+                    videoHtml = `<div class="project-video">
+                        <video controls preload="metadata" style="width:100%; border-radius:8px;">
+                            <source src="${p.video}" type="video/mp4">
+                            您的浏览器不支持 video 标签。
+                        </video>
+                    </div>`;
+                }
+                let linkHtml = '';
+                if (p.link) {
+                    linkHtml = `<div class="project-link">
+                        <a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener noreferrer">🎮 在线试玩 · 坦克大战</a>
+                    </div>`;
+                }
+                return `<div role="tabpanel" id="panel-${p.id}" 
+                              aria-labelledby="tab-${p.id}" 
+                              class="tabs-panel ${i === 0 ? 'is-active' : ''}">
+                    <div class="project-grid">
+                        <div class="project-card" style="grid-column:1/-1;">
+                            <div class="project-title">${p.title}</div>
+                            <div class="project-stack">${stackHtml}</div>
+                            <div class="project-result"><ul>${resultsHtml}</ul></div>
+                            ${linkHtml}
+                            ${galleryHtml}
+                            ${videoHtml}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const buttons = $$('[role="tab"]', nav);
+            const panelsList = $$('[role="tabpanel"]', panels);
+
+            function activateTab(idx) {
+                buttons.forEach((btn, i) => {
+                    const active = i === idx;
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.setAttribute('tabindex', active ? '0' : '-1');
+                    panelsList[i].classList.toggle('is-active', active);
+                });
+            }
+
+            buttons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => { activateTab(idx);
+                    btn.focus(); });
+                btn.addEventListener('keydown', (e) => {
+                    let newIdx = idx;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault();
+                        newIdx = (idx + 1) % buttons.length; } else if (e.key === 'ArrowLeft' || e.key ===
+                        'ArrowUp') { e.preventDefault();
+                        newIdx = (idx - 1 + buttons.length) % buttons.length; } else if (e.key === 'Home') { e
+                            .preventDefault();
+                        newIdx = 0; } else if (e.key === 'End') { e.preventDefault();
+                        newIdx = buttons.length - 1; }
+                    if (newIdx !== idx) { activateTab(newIdx);
+                        buttons[newIdx].focus(); }
+                });
+            });
+            if (buttons.length > 0) activateTab(0);
+        }
+
+        function renderSkills() {
+            const container = $('#skillsContainer');
+            const levelMap = {
+                high: { label: '精通', width: '90%' },
+                mid: { label: '熟练', width: '65%' },
+                low: { label: '掌握', width: '35%' }
+            };
+            container.innerHTML = resume.skills.map(cat => {
+                const itemsHtml = cat.items.map(item => {
+                    const info = levelMap[item.level] || levelMap.low;
+                    return `<div class="skill-item">
+                                <span class="skill-name">${item.name}</span>
+                                <div class="skill-bar">
+                                    <div class="fill ${item.level}"></div>
+                                </div>
+                                <span class="skill-level">${info.label}</span>
+                            </div>`;
+                }).join('');
+                return `<div class="skill-category">
+                            <div class="cat-title">${cat.category}</div>
+                            <div class="skill-items">${itemsHtml}</div>
+                        </div>`;
+            }).join('');
+        }
+
+        function renderCertificates() {
+            const container = $('#certContainer');
+            if (!resume.certificates || resume.certificates.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted);">暂无证书信息</p>';
+                return;
+            }
+            container.innerHTML = `<div class="cert-list">` +
+                resume.certificates.map(c =>
+                    `<div class="cert-item"><span class="cert-name">${c.name}</span><span class="cert-date">${c.date}</span><span class="cert-desc">${c.desc}</span></div>`
+                ).join('') +
+                `</div>`;
+        }
+
+        // ============================================================
+        // 图片灯箱
+        // ============================================================
+        function initLightbox() {
+            const lightbox = $('#lightbox');
+            const lightboxImg = $('#lightboxImg');
+            const lightboxCount = $('#lightboxCount');
+            const closeBtn = $('#lightboxClose');
+            const prevBtn = $('#lightboxPrev');
+            const nextBtn = $('#lightboxNext');
+            let images = [];
+            let index = 0;
+
+            function show(idx) {
+                index = (idx + images.length) % images.length;
+                lightboxImg.src = images[index].src;
+                lightboxImg.alt = images[index].alt || '图片预览';
+                lightboxCount.textContent = images.length > 1 ? `${index + 1} / ${images.length}` : '';
+                prevBtn.hidden = images.length < 2;
+                nextBtn.hidden = images.length < 2;
+            }
+
+            function open(list, idx) {
+                images = list;
+                show(idx);
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function close() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+                setTimeout(() => { lightboxImg.src = ''; }, 250);
+            }
+
+            document.addEventListener('click', (e) => {
+                const target = e.target;
+                if (!target.matches('.project-gallery img, .cert-img-wrapper img')) return;
+                const container = target.closest('.project-gallery, .cert-img-wrapper');
+                const list = Array.from(container ? container.querySelectorAll('img') : [target]);
+                open(list, list.indexOf(target));
+            });
+
+            closeBtn.addEventListener('click', close);
+            prevBtn.addEventListener('click', () => show(index - 1));
+            nextBtn.addEventListener('click', () => show(index + 1));
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) close();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') close();
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+            });
+        }
+
+        // ============================================================
+        // 背景音乐
+        // ============================================================
+        function initMusic() {
+            const music = $('#bgMusic');
+            const btn = $('#musicBtn');
+            if (!music) return;
+            let started = false;
+            let userStopped = false;
+
+            // 首次自动播放成功后，解除“任意交互即开始”的监听
+            const startOnInteraction = (e) => {
+                if (started || userStopped) return;
+                if (btn && e && e.target && btn.contains(e.target)) return;
+                tryPlay();
+            };
+            const autoEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+            function removeAutoListeners() {
+                autoEvents.forEach(evt => window.removeEventListener(evt, startOnInteraction));
+            }
+
+            function setBtn(playing) {
+                if (!btn) return;
+                btn.classList.toggle('playing', playing);
+                btn.textContent = playing ? '♪' : '▶';
+                btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+                if (playing) btn.classList.add('show');
+            }
+
+            function tryPlay() {
+                const p = music.play();
+                if (p && p.then) {
+                    p.then(() => {
+                        started = true;
+                        setBtn(true);
+                        removeAutoListeners();
+                    }).catch(() => {
+                        setBtn(false);
+                        if (btn) btn.classList.add('show');
+                    });
+                } else {
+                    started = true;
+                    setBtn(true);
+                    removeAutoListeners();
+                }
+            }
+
+            function pause() {
+                music.pause();
+                started = false;
+                userStopped = true;
+                setBtn(false);
+            }
+
+            // 打开即自动播放（多次尝试：立即 / 音频就绪后 / 周期性重试）
+            tryPlay();
+            music.addEventListener('loadeddata', () => { if (!started && !userStopped) tryPlay(); });
+            music.addEventListener('canplaythrough', () => { if (!started && !userStopped) tryPlay(); });
+            let retries = 0;
+            const retryTimer = setInterval(() => {
+                if (started || userStopped) { clearInterval(retryTimer); return; }
+                retries++;
+                if (retries > 10) { clearInterval(retryTimer); return; }
+                tryPlay();
+            }, 700);
+
+            // 浏览器阻止自动播放时，首次交互即开始
+            autoEvents.forEach(evt => window.addEventListener(evt, startOnInteraction, { passive: true }));
+
+            // 手动切换：单次点击即切换（▶ 播放 ↔ ♪ 停止，往复）
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    if (music.paused) tryPlay(); else pause();
+                });
+            }
+        }
+
+        // ============================================================
+        // Three.js 加载（cdnjs → jsdelivr → 2D 兜底）
+        // ============================================================
+        function loadThree(cb) {
+            if (window.THREE) { cb(); return; }
+            var loaded = false;
+            function finish() {
+                if (loaded) return;
+                loaded = true;
+                if (window.THREE) cb(); else fallback2d();
+            }
+            function inject(src, onFail) {
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = finish;
+                s.onerror = onFail;
+                document.head.appendChild(s);
+            }
+            inject('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', function () {
+                inject('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js', finish);
+            });
+        }
+
+        // ============================================================
+        // 2D 星空兜底（Three.js 加载失败时）
+        // ============================================================
+        function fallback2d() {
+            var canvas = document.createElement('canvas');
+            canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.6;';
+            document.body.insertBefore(canvas, document.body.firstChild);
+            var ctx = canvas.getContext('2d');
+            var width, height, stars = [];
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            var isMobile = window.innerWidth < 600;
+            var count = isMobile ? 120 : 280;
+            for (var i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.8 + 0.4,
+                    a: Math.random() * 0.6 + 0.2,
+                    speed: 0.003 + Math.random() * 0.015
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                stars.forEach(function (s) {
+                    s.a += s.speed * 0.2;
+                    var alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(s.a));
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(200, 215, 255, ' + (alpha * 0.8) + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // ============================================================
+        // 3D 星空宇宙背景
+        // ============================================================
+        function initUniverse() {
+            var container = $('#universe-canvas');
+            if (!container) return;
+            var isMobile = window.innerWidth < 600;
+            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var clock = new THREE.Clock();
+            var rafId = null;
+
+            // ---- 渲染器 ----
+            var renderer = new THREE.WebGLRenderer({
+                canvas: container,
+                alpha: true,
+                antialias: !isMobile,
+                powerPreference: 'high-performance'
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 5000);
+            camera.position.set(0, 0, 0);
+
+            // ---- 纹理生成 ----
+            function makeStarTexture() {
+                var c = document.createElement('canvas');
+                c.width = c.height = 64;
+                var g = c.getContext('2d');
+                var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                grad.addColorStop(0, 'rgba(255,255,255,1)');
+                grad.addColorStop(0.35, 'rgba(255,255,255,0.75)');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+                g.fillStyle = grad;
+                g.fillRect(0, 0, 64, 64);
+                return new THREE.CanvasTexture(c);
+            }
+            function makeGlowTexture() {
+                var c = document.createElement('canvas');
+                c.width = c.height = 128;
+                var g = c.getContext('2d');
+                var grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+                grad.addColorStop(0, 'rgba(255,255,255,1)');
+                grad.addColorStop(0.25, 'rgba(200,225,255,0.7)');
+                grad.addColorStop(1, 'rgba(120,160,255,0)');
+                g.fillStyle = grad;
+                g.fillRect(0, 0, 128, 128);
+                return new THREE.CanvasTexture(c);
+            }
+            function makeNebulaTexture() {
+                var c = document.createElement('canvas');
+                c.width = c.height = 256;
+                var g = c.getContext('2d');
+                g.globalCompositeOperation = 'lighter';
+                var palette = [[108, 140, 255], [179, 136, 255], [72, 201, 214], [255, 110, 199]];
+                for (var b = 0; b < 22; b++) {
+                    var col = palette[(Math.random() * palette.length) | 0];
+                    var x = Math.random() * 256, y = Math.random() * 256;
+                    var r = 34 + Math.random() * 110;
+                    var grad = g.createRadialGradient(x, y, 0, x, y, r);
+                    var a = 0.1 + Math.random() * 0.12;
+                    grad.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a + ')');
+                    grad.addColorStop(0.6, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (a * 0.5) + ')');
+                    grad.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+                    g.fillStyle = grad;
+                    g.fillRect(0, 0, 256, 256);
+                }
+                for (var h = 0; h < 6; h++) {
+                    var col2 = palette[(Math.random() * palette.length) | 0];
+                    var hx = 60 + Math.random() * 136, hy = 60 + Math.random() * 136;
+                    var hr = 14 + Math.random() * 26;
+                    var hg = g.createRadialGradient(hx, hy, 0, hx, hy, hr);
+                    hg.addColorStop(0, 'rgba(' + col2[0] + ',' + col2[1] + ',' + col2[2] + ',0.28)');
+                    hg.addColorStop(1, 'rgba(' + col2[0] + ',' + col2[1] + ',' + col2[2] + ',0)');
+                    g.fillStyle = hg;
+                    g.fillRect(0, 0, 256, 256);
+                }
+                return new THREE.CanvasTexture(c);
+            }
+            function makePlanetTexture(hueBase) {
+                var c = document.createElement('canvas');
+                c.width = 256; c.height = 128;
+                var g = c.getContext('2d');
+                var bands = 2 + ((Math.random() * 3) | 0);
+                for (var y = 0; y < 128; y++) {
+                    var t = y / 128;
+                    var hue = hueBase + Math.sin(t * Math.PI * bands + 0.7) * 16 + (Math.random() - 0.5) * 10;
+                    var light = 0.32 + 0.22 * Math.sin(t * Math.PI * (bands + 1) + 1.3) + Math.random() * 0.06;
+                    var sat = 0.4 + Math.random() * 0.25;
+                    g.fillStyle = 'hsl(' + ((hue + 360) % 360) + ',' + (sat * 100 | 0) + '%,' + (light * 100 | 0) + '%)';
+                    g.fillRect(0, y, 256, 1);
+                }
+                for (var i = 0; i < 500; i++) {
+                    var x = Math.random() * 256, y = Math.random() * 128;
+                    var r = 1 + Math.random() * 2.5;
+                    g.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.07) + ')';
+                    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+                }
+                return new THREE.CanvasTexture(c);
+            }
+
+            var starTex = makeStarTexture();
+            var glowTex = makeGlowTexture();
+
+            // ---- 3D 旋转星空 ----
+            var starGroup = new THREE.Group();
+            scene.add(starGroup);
+            var starCount = isMobile ? 1400 : 2600;
+            var positions = new Float32Array(starCount * 3);
+            var colors = new Float32Array(starCount * 3);
+            var col = new THREE.Color();
+            for (var i = 0; i < starCount; i++) {
+                var r = 480 + Math.random() * 950;
+                var theta = Math.random() * Math.PI * 2;
+                var phi = Math.acos(2 * Math.random() - 1);
+                positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = r * Math.cos(phi) * 0.7;
+                positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+                var tint = Math.random();
+                if (tint < 0.7) col.setHSL(0.6 + Math.random() * 0.12, 0.5, 0.75 + Math.random() * 0.25);
+                else if (tint < 0.85) col.setHSL(0.9 + Math.random() * 0.08, 0.6, 0.7 + Math.random() * 0.25);
+                else col.setHSL(0.55 + Math.random() * 0.1, 0.7, 0.6 + Math.random() * 0.3);
+                colors[i * 3] = col.r; colors[i * 3 + 1] = col.g; colors[i * 3 + 2] = col.b;
+            }
+            var starGeo = new THREE.BufferGeometry();
+            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            var starMat = new THREE.PointsMaterial({
+                size: isMobile ? 2.2 : 2.6,
+                map: starTex,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.95,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true
+            });
+            starGroup.add(new THREE.Points(starGeo, starMat));
+
+            // ---- 星云 / 银河气团（置于相机前方，保证可见）----
+            var nebulas = [];
+            for (var n = 0; n < (isMobile ? 6 : 10); n++) {
+                var nebMat = new THREE.SpriteMaterial({
+                    map: makeNebulaTexture(),
+                    transparent: true,
+                    opacity: 0.3,
+                    depthWrite: false,
+                    blending: THREE.AdditiveBlending
+                });
+                var neb = new THREE.Sprite(nebMat);
+                var nx = (Math.random() - 0.5) * 900;
+                var ny = (Math.random() - 0.5) * 520;
+                var nz = -200 - Math.random() * 950;
+                neb.position.set(nx, ny, nz);
+                var ns = 600 + Math.random() * 700;
+                neb.scale.set(ns, ns * 0.8, 1);
+                scene.add(neb);
+                nebulas.push({ s: neb, baseY: ny, base: 0.2 + Math.random() * 0.14, speed: 0.4 + Math.random(), phase: Math.random() * Math.PI * 2 });
+            }
+            // 银河核心（深处视觉焦点）
+            var galaxyCore = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: makeNebulaTexture(),
+                transparent: true,
+                opacity: 0.45,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            }));
+            galaxyCore.position.set(0, 0, -1150);
+            galaxyCore.scale.set(1800, 1300, 1);
+            scene.add(galaxyCore);
+            nebulas.push({ s: galaxyCore, baseY: 0, base: 0.45, speed: 0.25, phase: 0 });
+
+            // ---- 行星 / 天体（绕前方轨道中心公转，始终可见）----
+            var planets = [];
+            var planetCenter = new THREE.Group();
+            planetCenter.position.set(0, 0, -650);
+            scene.add(planetCenter);
+
+            function createPlanet(radius, orbitRadius, hueBase) {
+                var geo = new THREE.SphereGeometry(radius, 40, 28);
+                var mat = new THREE.MeshBasicMaterial({ map: makePlanetTexture(hueBase) });
+                var mesh = new THREE.Mesh(geo, mat);
+                mesh.rotation.y = Math.random() * Math.PI * 2;
+                mesh.position.x = orbitRadius;
+                var pivot = new THREE.Group();
+                pivot.rotation.z = 0.2 + Math.random() * 0.4;
+                pivot.rotation.y = Math.random() * Math.PI * 2;
+                pivot.add(mesh);
+                var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: glowTex, color: 0x8fb0ff, transparent: true, opacity: 0.38,
+                    blending: THREE.AdditiveBlending, depthWrite: false
+                }));
+                glow.scale.set(radius * 5.2, radius * 5.2, 1);
+                glow.position.x = orbitRadius;
+                pivot.add(glow);
+                planetCenter.add(pivot);
+                planets.push({ pivot: pivot, mesh: mesh, speed: 0.08 + Math.random() * 0.09, spin: 0.16 + Math.random() * 0.2 });
+            }
+            if (isMobile) {
+                createPlanet(34, 150, 214);
+                createPlanet(22, 110, 190);
+            } else {
+                createPlanet(58, 180, 214);
+                createPlanet(34, 130, 262);
+                createPlanet(24, 100, 190);
+            }
+
+            // ---- 3D 流星 ----
+            var meteorGroup = new THREE.Group();
+            scene.add(meteorGroup);
+            var meteors = [];
+            var meteorTimer = 0;
+            var nextMeteor = 1.4;
+
+            function randomDir() {
+                var d = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 1.6 - 0.8, Math.random() * 2 - 1);
+                if (d.lengthSq() < 0.001) d.set(0.3, 0.2, 1);
+                return d.normalize();
+            }
+
+            function spawnMeteor() {
+                var dir = randomDir();
+                var speed = 55 + Math.random() * 45;
+                var group = new THREE.Group();
+                group.position.copy(dir.clone().multiplyScalar(1500 + Math.random() * 250));
+                meteorGroup.add(group);
+
+                var head = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: glowTex, color: 0xd6e6ff, transparent: true, opacity: 1,
+                    blending: THREE.AdditiveBlending, depthWrite: false
+                }));
+                head.scale.setScalar(16 + Math.random() * 8);
+                group.add(head);
+
+                var tailSprites = [];
+                var tailCount = 5;
+                for (var k = 1; k <= tailCount; k++) {
+                    var ts = new THREE.Sprite(new THREE.SpriteMaterial({
+                        map: glowTex, color: 0x9fb8ff, transparent: true, opacity: 0.5,
+                        blending: THREE.AdditiveBlending, depthWrite: false
+                    }));
+                    ts.scale.setScalar(11 * (1 - k / (tailCount + 1)));
+                    group.add(ts);
+                    tailSprites.push(ts);
+                }
+
+                var lineGeo = new THREE.BufferGeometry();
+                lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+                var line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({
+                    color: 0xcfe2ff, transparent: true, opacity: 0.85,
+                    blending: THREE.AdditiveBlending, depthWrite: false
+                }));
+                meteorGroup.add(line);
+
+                meteors.push({ group: group, dir: dir, speed: speed, life: 3.5, maxLife: 3.5, head: head, tailSprites: tailSprites, line: line, lineGeo: lineGeo });
+            }
+
+            // ---- 鼠标视差 ----
+            var mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', function (e) {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+            });
+
+            function onResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+            window.addEventListener('resize', onResize);
+
+            // ---- 渲染循环 ----
+            function animate() {
+                rafId = requestAnimationFrame(animate);
+                if (document.hidden) return;
+                var dt = Math.min(clock.getDelta(), 0.05);
+                var t = clock.elapsedTime;
+
+                starGroup.rotation.y += dt * 0.018;
+                starGroup.rotation.x = 0.1 + Math.sin(t * 0.04) * 0.03;
+
+                for (var i = 0; i < nebulas.length; i++) {
+                    var neb = nebulas[i];
+                    neb.s.material.opacity = neb.base * (0.82 + 0.18 * Math.sin(t * neb.speed + neb.phase));
+                    neb.s.position.y = neb.baseY + Math.sin(t * 0.05 + neb.phase) * 24;
+                }
+
+                for (var p = 0; p < planets.length; p++) {
+                    var pl = planets[p];
+                    pl.pivot.rotation.y += dt * pl.speed;
+                    pl.mesh.rotation.y += dt * pl.spin;
+                }
+
+                // 流星
+                meteorTimer += dt;
+                if (meteorTimer > nextMeteor) {
+                    meteorTimer = 0;
+                    var burst = 1 + ((Math.random() * 2) | 0);
+                    for (var b = 0; b < burst; b++) spawnMeteor();
+                    nextMeteor = 1.6 + Math.random() * 2.4;
+                }
+                for (var m = meteors.length - 1; m >= 0; m--) {
+                    var met = meteors[m];
+                    met.life -= dt;
+                    var fade = Math.max(0, Math.min(1, met.life / met.maxLife));
+                    met.group.position.addScaledVector(met.dir, met.speed * dt);
+                    var tailLen = met.speed * 0.55 * fade;
+                    met.head.material.opacity = fade;
+                    for (var k = 0; k < met.tailSprites.length; k++) {
+                        var ts = met.tailSprites[k];
+                        var frac = (k + 1) / (met.tailSprites.length + 1);
+                        ts.position.set(-met.dir.x * tailLen * frac, -met.dir.y * tailLen * frac, -met.dir.z * tailLen * frac);
+                        ts.material.opacity = fade * 0.55 * (1 - frac);
+                        ts.scale.setScalar(11 * (1 - frac) * fade);
+                    }
+                    var arr = met.lineGeo.attributes.position.array;
+                    arr[0] = met.group.position.x - met.dir.x * tailLen;
+                    arr[1] = met.group.position.y - met.dir.y * tailLen;
+                    arr[2] = met.group.position.z - met.dir.z * tailLen;
+                    arr[3] = met.group.position.x;
+                    arr[4] = met.group.position.y;
+                    arr[5] = met.group.position.z;
+                    met.lineGeo.attributes.position.needsUpdate = true;
+                    met.line.material.opacity = fade * 0.85;
+
+                    if (met.life <= 0) {
+                        meteorGroup.remove(met.group);
+                        meteorGroup.remove(met.line);
+                        met.lineGeo.dispose();
+                        met.head.material.dispose();
+                        for (var kk = 0; kk < met.tailSprites.length; kk++) met.tailSprites[kk].material.dispose();
+                        meteors.splice(m, 1);
+                    }
+                }
+
+                // 鼠标 / 滚动视差
+                var sp = window.__scrollProgress || 0;
+                camera.position.x += ((mouseX * 70) - camera.position.x) * 0.035;
+                camera.position.y += ((mouseY * 45) - camera.position.y) * 0.035;
+                camera.position.z += ((-160 * sp) - camera.position.z) * 0.045;
+                camera.lookAt(0, 0, -750);
+
+                renderer.render(scene, camera);
+            }
+
+            if (prefersReduced) {
+                animate();
+                cancelAnimationFrame(rafId);
+            } else {
+                spawnMeteor();
+                setTimeout(spawnMeteor, 400);
+                animate();
+            }
+        }
+
+        // ============================================================
+        // 流星鼠标光标（拖尾粒子）
+        // ============================================================
+        function initCursorTrail() {
+            var canvas = $('#cursor-trail-canvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var lastX = -100, lastY = -100;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function spawn(x, y) {
+                particles.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 1.6,
+                    vy: (Math.random() - 0.5) * 1.6 - 0.5,
+                    life: 1,
+                    decay: 0.035 + Math.random() * 0.05,
+                    r: 1.5 + Math.random() * 2.5,
+                    hue: 205 + Math.random() * 35
+                });
+                if (particles.length > 130) particles.splice(0, particles.length - 130);
+            }
+
+            document.addEventListener('mousemove', function (e) {
+                var dx = e.clientX - lastX, dy = e.clientY - lastY;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist > 2) {
+                    var steps = Math.min(4, 1 + Math.floor(dist / 14));
+                    for (var i = 0; i < steps; i++) {
+                        spawn(e.clientX - dx * i / steps, e.clientY - dy * i / steps);
+                    }
+                }
+                lastX = e.clientX; lastY = e.clientY;
+            });
+
+            function draw() {
+                requestAnimationFrame(draw);
+                if (document.hidden) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles[i];
+                    p.x += p.vx; p.y += p.vy;
+                    p.vx *= 0.98; p.vy *= 0.98;
+                    p.life -= p.decay;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    var rr = p.r * 2.2;
+                    var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
+                    grad.addColorStop(0, 'hsla(' + p.hue + ',90%,82%,' + (p.life * 0.9) + ')');
+                    grad.addColorStop(1, 'hsla(' + p.hue + ',90%,60%,0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            draw();
+        }
+
+        // ============================================================
+        // 鼠标光圈
+        // ============================================================
+        function initCursor() {
+            const inner = $('#cursorInner');
+            const outer = $('#cursorOuter');
+            let mouseX = 0,
+                mouseY = 0;
+            let outerX = 0,
+                outerY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                inner.style.left = mouseX + 'px';
+                inner.style.top = mouseY + 'px';
+            });
+
+            function updateOuter() {
+                outerX += (mouseX - outerX) * 0.1;
+                outerY += (mouseY - outerY) * 0.1;
+                outer.style.left = outerX + 'px';
+                outer.style.top = outerY + 'px';
+                requestAnimationFrame(updateOuter);
+            }
+            outerX = mouseX;
+            outerY = mouseY;
+            updateOuter();
+
+            document.addEventListener('mouseleave', () => {
+                inner.style.opacity = '0';
+                outer.style.opacity = '0';
+            });
+            document.addEventListener('mouseenter', () => {
+                inner.style.opacity = '1';
+                outer.style.opacity = '1';
+            });
+        }
+
+        // ============================================================
+        // 动态标题打字机效果
+        // ============================================================
+        function initTyping() {
+            const titles = ['嵌入式开发', '五一单片机研发', 'AutoCAD工程绘图', '211院校通信工程'];
+            let titleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const element = document.getElementById('dynamic-title');
+            const typeSpeed = 75;
+            const deleteSpeed = 50;
+            const pauseFull = 750;
+            const pauseSwitch = 150;
+
+            function typeEffect() {
+                const current = titles[titleIndex];
+                if (!isDeleting) {
+                    if (charIndex < current.length) {
+                        element.textContent = current.substring(0, charIndex + 1);
+                        charIndex++;
+                        setTimeout(typeEffect, typeSpeed);
+                    } else {
+                        isDeleting = true;
+                        setTimeout(typeEffect, pauseFull);
+                    }
+                } else {
+                    if (charIndex > 0) {
+                        charIndex--;
+                        element.textContent = current.substring(0, charIndex);
+                        setTimeout(typeEffect, deleteSpeed);
+                    } else {
+                        isDeleting = false;
+                        titleIndex = (titleIndex + 1) % titles.length;
+                        setTimeout(typeEffect, pauseSwitch);
+                    }
+                }
+            }
+            typeEffect();
+        }
+
+        // ============================================================
+        // 滚动背景动态偏移（视差）
+        // ============================================================
+        function updateBackground() {
+            const scrollY = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = maxScroll > 0 ? scrollY / maxScroll : 0;
+            window.__scrollProgress = progress;
+            const x = 30 + 40 * progress;
+            const y = 20 + 60 * progress;
+            document.documentElement.style.setProperty('--bg-offset-x', x + '%');
+            document.documentElement.style.setProperty('--bg-offset-y', y + '%');
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateBackground();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+        updateBackground();
+
+        // ============================================================
+        // 滚动浮现
+        // ============================================================
+        function initScrollReveal() {
+            const sections = document.querySelectorAll('.section:not(.hero)');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -20px 0px'
+            });
+            sections.forEach(sec => observer.observe(sec));
+        }
+
+        // ============================================================
+        // 初始化
+        // ============================================================
+        renderHeroTags();
+        renderHighlights();
+        renderProjects();
+        renderSkills();
+        renderCertificates();
+        initLightbox();
+        initMusic();
+        loadThree(initUniverse);
+        initCursorTrail();
+        initCursor();
+        initScrollReveal();
+        initTyping();
+
+        // ============================================================
+        // 交互
+        // ============================================================
+
+        // 打印
+        $('#printBtn').addEventListener('click', () => window.print());
+
+        // 返回顶部
+        const backTop = $('#backTop');
+        window.addEventListener('scroll', () => {
+            backTop.classList.toggle('visible', window.scrollY > 300);
+        });
+        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // 复制QQ邮箱
+        $('#copyEmailBtn').addEventListener('click', () => {
+            copyText(resume.qqEmail, '📧 QQ邮箱已复制');
+        });
+
+        // 复制微信号
+        $('#copyWechatBtn').addEventListener('click', () => {
+            copyText(resume.wechat, '💬 微信号已复制');
+        });
+
+        // 复制电话
+        $('#copyPhoneBtn').addEventListener('click', () => {
+            copyText(resume.phoneRaw, '📞 电话已复制');
+        });
+
+        // 导航移动端
+        const navToggle = $('#navToggle');
+        const navLinks = $('#navLinks');
+        navToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            navToggle.textContent = open ? '✕' : '☰';
+        });
+        $$('a', navLinks).forEach(a => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.textContent = '☰';
+            });
+        });
+
+        // 导航高亮
+        const sections = $$('.section[id]');
+        const navAnchors = $$('.navbar-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+            });
+            navAnchors.forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    a.classList.toggle('active', href === '#' + current);
+                }
+            });
+        });
+
+        // ESC 关闭菜单
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.textContent = '☰';
+                navToggle.focus();
+            }
+        });
+
+        console.log('🚀 杨子博 · 深空主题个人简历 (单主题)');
+        console.log('📧', resume.qqEmail);
+        console.log('📞', resume.phoneRaw);
+        console.log('💬', resume.wechat);
+    </script>
+</body>
+</html>
